@@ -1,0 +1,135 @@
+{
+  "consumer": { "name": "checkout-service" },
+  "provider": { "name": "payment-gateway" },
+  "interactions": [
+    {
+      "description": "a request to authorize a payment with sufficient funds",
+      "providerStates": [ { "name": "card tok_visa_4111 has sufficient funds" } ],
+      "request": {
+        "method": "POST",
+        "path": "/payments/authorize",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "merchantId": "M-001",
+          "amount": 150.00,
+          "currency": "USD",
+          "cardToken": "tok_visa_4111"
+        },
+        "matchingRules": {
+          "header": {
+            "Content-Type": { "matchers": [ { "match": "regex", "regex": "application/json.*" } ], "combine": "AND" }
+          },
+          "body": {
+            "$.merchantId": { "matchers": [ { "match": "type" } ], "combine": "AND" },
+            "$.amount": { "matchers": [ { "match": "decimal" } ], "combine": "AND" },
+            "$.currency": { "matchers": [ { "match": "regex", "regex": "[A-Z]{3}" } ], "combine": "AND" },
+            "$.cardToken": { "matchers": [ { "match": "type" } ], "combine": "AND" }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "authorizationId": "auth_9f8e7d",
+          "status": "APPROVED"
+        },
+        "matchingRules": {
+          "header": {
+            "Content-Type": { "matchers": [ { "match": "regex", "regex": "application/json.*" } ], "combine": "AND" }
+          },
+          "body": {
+            "$.authorizationId": { "matchers": [ { "match": "type" } ], "combine": "AND" }
+          }
+        }
+      }
+    },
+    {
+      "description": "a request to authorize a payment with insufficient funds",
+      "providerStates": [ { "name": "card tok_visa_0002 has insufficient funds" } ],
+      "request": {
+        "method": "POST",
+        "path": "/payments/authorize",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "merchantId": "M-001",
+          "amount": 9000.00,
+          "currency": "USD",
+          "cardToken": "tok_visa_0002"
+        },
+        "matchingRules": {
+          "header": {
+            "Content-Type": { "matchers": [ { "match": "regex", "regex": "application/json.*" } ], "combine": "AND" }
+          },
+          "body": {
+            "$.merchantId": { "matchers": [ { "match": "type" } ], "combine": "AND" },
+            "$.amount": { "matchers": [ { "match": "decimal" } ], "combine": "AND" },
+            "$.currency": { "matchers": [ { "match": "regex", "regex": "[A-Z]{3}" } ], "combine": "AND" }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "authorizationId": "auth_1a2b3c",
+          "status": "DECLINED",
+          "reasonCode": "INSUFFICIENT_FUNDS"
+        },
+        "matchingRules": {
+          "header": {
+            "Content-Type": { "matchers": [ { "match": "regex", "regex": "application/json.*" } ], "combine": "AND" }
+          },
+          "body": {
+            "$.authorizationId": { "matchers": [ { "match": "type" } ], "combine": "AND" }
+          }
+        }
+      }
+    },
+    {
+      "description": "a request to authorize a payment with a negative amount",
+      "request": {
+        "method": "POST",
+        "path": "/payments/authorize",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "merchantId": "M-001",
+          "amount": -10.00,
+          "currency": "USD",
+          "cardToken": "tok_visa_4111"
+        },
+        "matchingRules": {
+          "header": {
+            "Content-Type": { "matchers": [ { "match": "regex", "regex": "application/json.*" } ], "combine": "AND" }
+          },
+          "body": {
+            "$.merchantId": { "matchers": [ { "match": "type" } ], "combine": "AND" },
+            "$.amount": { "matchers": [ { "match": "decimal" } ], "combine": "AND" },
+            "$.currency": { "matchers": [ { "match": "regex", "regex": "[A-Z]{3}" } ], "combine": "AND" },
+            "$.cardToken": { "matchers": [ { "match": "type" } ], "combine": "AND" }
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "error": "INVALID_REQUEST",
+          "message": "amount must be greater than 0"
+        },
+        "matchingRules": {
+          "header": {
+            "Content-Type": { "matchers": [ { "match": "regex", "regex": "application/json.*" } ], "combine": "AND" }
+          },
+          "body": {
+            "$.message": { "matchers": [ { "match": "type" } ], "combine": "AND" }
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "pactSpecification": { "version": "3.0.0" },
+    "pact-jvm": { "version": "4.6.16" }
+  }
+}
