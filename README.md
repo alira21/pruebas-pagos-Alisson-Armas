@@ -33,8 +33,6 @@ Pruebas unitarias · Integración con base de datos · Pruebas de contrato
 4. [Ejercicio A: unitarias, Mockito y PIT](#4-ejercicio-a-unitarias-mockito-y-pit)
 5. [Ejercicio B: integración con base de datos](#5-ejercicio-b-integración-con-base-de-datos)
 6. [Ejercicio C: contratos con Pact y WireMock](#6-ejercicio-c-contratos-con-pact-y-wiremock)
-7. [Problemas comunes](#7-problemas-comunes)
-
 ---
 
 ## 1. Requisitos
@@ -223,38 +221,6 @@ Para regenerar el contrato: `mvn test -Dtest=PaymentGatewayConsumerPactTest` y c
 | Respuesta lenta (1.5 s, timeout de 500 ms) | `GatewayUnavailableException` |
 | Fallas de red o JSON corrupto | `GatewayUnavailableException` |
 | Error 503 | No se reintenta automáticamente, para evitar cobros duplicados |
-
----
-
-## 7. Problemas comunes
-
-<details>
-<summary><b>'java' no se reconoce como un comando</b></summary>
-
-Java no está instalado o no está en el PATH. Instalar Temurin JDK 21 y volver a abrir la terminal.
-
-</details>
-
-<details>
-<summary><b>The SDK is not specified for module</b></summary>
-
-IntelliJ no sabe qué JDK usar. Ir a **File → Project Structure → Project → SDK** y elegir 17 o superior.
-
-</details>
-
-<details>
-<summary><b>pitest-junit5-plugin not found en el pom.xml</b></summary>
-
-Es un aviso de IntelliJ. El plugin se descarga la primera vez que se ejecuta PIT; después desaparece.
-
-</details>
-
-<details>
-<summary><b>12 pruebas ignoradas en el Ejercicio B</b></summary>
-
-No hay Docker disponible. Abrir Docker Desktop, esperar a que diga *Engine running* y volver a ejecutar.
-
-</details>
 
 ---
 
